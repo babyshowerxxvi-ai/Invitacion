@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Baby Shower! Nuestra mejor espera</title>
+    
+    <!-- Fuentes de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="./assets/biberon.png">
+    
+    <!-- Tailwind CSS (Vía CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'bebe-azul': '#B0C4DE', 
+              'bebe-crema': '#FDFBF7', 
+              'texto-dorado': '#C5A059' 
+            },
+            fontFamily: {
+              'script': ['"Great Vibes"', 'cursive'],
+              'sans': ['"Cormorant Garamond"', 'serif'],
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans antialiased overflow-hidden" id="body-principal">
+
+    <!-- ==========================================
+         PANTALLA 1: EL SOBRE (INICIO)
+         ========================================== -->
+    <div id="pantalla-sobre" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-cover bg-bottom bg-no-repeat transition-all duration-1000 ease-in-out" style="background-image: url('./assets/fondo.jpg');">
+        
+        <h1 class="font-script text-7xl text-bebe-azul mb-12">Baby<br>Shower</h1>
+        
+        <!-- AQUI VA LA IMAGEN DEL SOBRE CERRADO -->
+        <!-- Cambia src="" por src="./assets/sobre.png" -->
+        <div id="btn-abrir-sobre" class="relative cursor-pointer hover:scale-105 transition-transform duration-300 flex flex-col items-center">
+            
+            <!-- Marcador de posición del sobre -->
+            <!-- AQUI VA LA IMAGEN DEL SOBRE REAL -->
+        <div id="btn-abrir-sobre" class="relative cursor-pointer hover:scale-105 transition-transform duration-300 flex flex-col items-center w-full px-8">
+            
+            <!-- Imagen de tu sobre con límites estrictos -->
+            <img src="./assets/sobre.JPG" alt="Sobre de Invitación" class="w-full max-w-[250px] max-h-[200px] object-contain drop-shadow-2xl">
+
+            <p class="text-xs uppercase tracking-[0.2em] text-gray-800 mt-6 animate-pulse font-bold bg-white/60 px-4 py-2 rounded-full text-center shadow-sm">
+                Haz clic en el sobre para abrir
+            </p>
+        </div>
+
+            <p class="text-xs uppercase tracking-[0.2em] text-gray-500 mt-8 animate-pulse font-semibold">Haz clic en el sello para abrir</p>
+        </div>
+
+            <!-- Decoraciones: Fotos reales estilo polaroid (Ultrasonido y Papás) -->
+        <div class="flex gap-6 mt-8 opacity-95 relative z-10 pointer-events-none items-center justify-center">
+            
+            <!-- Polaroid 1: Ultrasonido (Inclinada a la izquierda) -->
+            <div class="w-24 h-28 bg-white p-1.5 pb-6 shadow-xl transform -rotate-12 border border-gray-200">
+                <img src="./assets/eco.jpeg" alt="Ultrasonido" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-500">
+            </div>
+
+            <!-- Polaroid 2: Papás (Inclinada a la derecha) -->
+            <div class="w-24 h-28 bg-white p-1.5 pb-6 shadow-xl transform rotate-6 border border-gray-200 mt-4">
+                <img src="./assets/papas.png" alt="Papás" class="w-full h-full object-cover">
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ==========================================
+         PANTALLA 2: LA INVITACIÓN PRINCIPAL
+         ========================================== -->
+    <div id="contenido-invitacion" class="hidden opacity-0 transition-opacity duration-1000">
+        <main class="max-w-md mx-auto min-h-screen shadow-2xl relative pb-12 bg-cover bg-center bg-no-repeat" style="background-image: url('./assets/fondo.jpg');">
+            
+            <!-- SECCIÓN 1: INICIO Y MÚSICA -->
+            <section class="relative flex flex-col items-center pt-12 px-6 text-center">
+                <h2 class="text-xs uppercase tracking-[0.2em] text-gray-500 mb-2">Estamos ansiosos por tu llegada</h2>
+                <h1 class="font-script text-7xl text-bebe-azul mb-6 leading-tight">Baby<br>Shower</h1>
+
+                <!-- IMAGEN DEL OSITO CON GLOBOS -->
+                <img src="./assets/bebeFondo.png" alt="Osito de peluche" class="w-64 h-auto object-contain mb-8 drop-shadow-xl transform hover:scale-105 transition duration-500">
+
+                <!-- Botón de Música -->
+                <div class="flex flex-col items-center cursor-pointer hover:scale-105 transition-transform duration-300 mb-12" id="btn-musica">
+                    <span class="text-xs uppercase tracking-widest text-texto-dorado mb-2 font-semibold">Música</span>
+                    <div class="w-14 h-14 bg-bebe-azul rounded-full flex items-center justify-center shadow-lg text-white" id="icono-musica">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+                    </div>
+                </div>
+
+                <audio id="audio-fondo" loop>
+                    <!-- AQUI VA TU ARCHIVO DE MUSICA -->
+                    <source src="assets/MusicaFondo.mp3" type="audio/mpeg">
+                </audio>
+            </section>
+
+            <!-- SECCIÓN 2: FOTOS Y BIENVENIDA  -->
+            <section class="px-6 text-center mb-16 relative mt-4">
+                <p class="text-lg leading-relaxed text-gray-600 mb-4 italic">
+                    "Un personita traviesa está por llegar.<br>¡Vamos a festejar!<br>Nos llena el corazón invitarte a darle la bienvenida a nuestra querida..."
+                </p>
+                <h2 class="font-script text-5xl text-bebe-azul mb-10">Bebé Ramos Salinas</h2>
+
+                    <div class="relative w-full flex justify-center mt-8">
+                    
+                    <!-- FOTO DE LOS PAPÁS (Con forma de arco) -->
+                    <div class="w-56 h-72 bg-white rounded-t-full rounded-b-lg shadow-lg border-4 border-white overflow-hidden relative z-0">
+                        <img src="./assets/papas.png" alt="Futuros Papás" class="w-full h-full object-cover">
+                    </div>
+
+                    <!-- ULTRASONIDO (Estilo polaroid superpuesta) -->
+                    <div class="absolute -bottom-6 -left-4 w-32 h-36 bg-white p-1.5 pb-6 shadow-2xl border border-gray-100 -rotate-12 z-10">
+                        <img src="./assets/eco.jpeg" alt="Ultrasonido de nuestro bebé" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-500">
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SECCIÓN 3: CONTADOR Y CALENDARIO -->
+            <section class="text-center mb-16 pt-12">
+                <h3 class="text-xl uppercase tracking-widest text-texto-dorado mb-6">¿Cuánto falta?</h3>
+                <div class="flex justify-center gap-4 text-bebe-azul font-semibold text-3xl mb-8">
+                    <div class="flex flex-col items-center"><span id="dias">00</span><span class="text-xs text-gray-400 font-normal mt-1 uppercase">Días</span></div><span>:</span>
+                    <div class="flex flex-col items-center"><span id="horas">00</span><span class="text-xs text-gray-400 font-normal mt-1 uppercase">Hrs</span></div><span>:</span>
+                    <div class="flex flex-col items-center"><span id="minutos">00</span><span class="text-xs text-gray-400 font-normal mt-1 uppercase">Min</span></div><span>:</span>
+                    <div class="flex flex-col items-center"><span id="segundos">00</span><span class="text-xs text-gray-400 font-normal mt-1 uppercase">Seg</span></div>
+                </div>
+                <!-- LINK DE GOOGLE CALENDAR -->
+                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Baby+Shower+-+Nuestra+Mejor+Espera&dates=20260906T140000/20260906T180000&details=%C2%A1Acomp%C3%A1%C3%B1anos+a+celebrar+la+llegada+de+nuestro+beb%C3%A9!&location=Sal%C3%B3n+Los+Arc%C3%A1ngeles&ctz=America/El_Salvador" target="_blank" class="inline-block bg-bebe-azul text-white px-8 py-3 rounded-full text-sm tracking-wider uppercase font-semibold shadow-md hover:bg-blue-300 transition">
+                    Agendar en Calendario
+                </a>
+            </section>
+
+            <!-- SECCIÓN 4: FECHA Y UBICACIÓN -->
+            <section class="text-center mb-16 px-6">
+                <div class="flex justify-center items-center gap-6 mb-6">
+                    <div class="text-right">
+                        <p class="text-lg uppercase tracking-widest text-gray-500">Domingo</p>
+                        <p class="text-sm text-gray-400">02:00 PM</p>
+                    </div>
+                    <div class="text-5xl font-light text-bebe-azul border-x border-gray-300 px-6">06</div>
+                    <div class="text-left">
+                        <p class="text-lg uppercase tracking-widest text-gray-500">Septiembre</p>
+                        <p class="text-sm text-gray-400">2026</p>
+                    </div>
+                </div>
+                <p class="text-gray-600 mb-6 text-lg uppercase tracking-wide px-4">
+                    Tamanique<br>
+                    <span class="text-sm normal-case text-gray-500">Colonia montecristo</span>
+                </p>
+                <!-- LINK DE GOOGLE MAPS -->
+                <a href="https://maps.app.goo.gl/nA5KXy7vNLc8WZ8S8" target="_blank" class="inline-block border-2 border-bebe-azul text-bebe-azul px-8 py-2 rounded-full text-sm tracking-wider uppercase font-semibold hover:bg-bebe-azul hover:text-white transition">
+                    📍 Ver Ubicación
+                </a>
+            </section>
+
+<!-- SECCIÓN 5: CONFIRMACIÓN DE ASISTENCIA -->
+            <section class="text-center px-6 bg-gray-50 py-10 border-t border-gray-100">
+                <h3 class="font-script text-4xl text-texto-dorado mb-2">¡Acompáñanos!</h3>
+                <p class="text-sm text-gray-500 mb-8 uppercase tracking-widest">Por favor confirma tu asistencia</p>
+                
+                <div class="flex flex-col gap-4 max-w-xs mx-auto">
+                    
+                    <!-- Botón WhatsApp PAPÁ -->
+                    <!-- Reemplaza NUMERO_PAPA por tu número con código de país, ej: 50370000000 -->
+                    <a href="https://wa.me/50374122743?text=%C2%A1Hola!%20Confirmo%20mi%20asistencia%20al%20Baby%20Shower" target="_blank" class="bg-green-500 text-white px-6 py-3 rounded-full text-sm tracking-wider uppercase font-semibold shadow-md hover:bg-green-600 transition flex justify-center items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824z"/></svg>
+                        Confirmar con Papá
+                    </a>
+
+                    <!-- Botón WhatsApp MAMÁ -->
+                    <!-- Reemplaza NUMERO_MAMA por el número de tu esposa con código de país -->
+                    <a href="https://wa.me/50363053798?text=%C2%A1Hola!%20Confirmo%20mi%20asistencia%20al%20Baby%20Shower" target="_blank" class="bg-[#25D366] text-white px-6 py-3 rounded-full text-sm tracking-wider uppercase font-semibold shadow-md hover:bg-green-600 transition flex justify-center items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824z"/></svg>
+                        Confirmar con Mamá
+                    </a>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ==========================================
+         SCRIPTS: ANIMACIONES, MÚSICA Y CONTADOR
+         ========================================== -->
+    <script>
+        // --- 1. Lógica de Apertura del Sobre ---
+        const btnAbrirSobre = document.getElementById('btn-abrir-sobre');
+        const pantallaSobre = document.getElementById('pantalla-sobre');
+        const contenidoInvitacion = document.getElementById('contenido-invitacion');
+        const bodyPrincipal = document.getElementById('body-principal');
+        const audioFondo = document.getElementById('audio-fondo');
+        const iconoMusica = document.getElementById('icono-musica');
+        let reproduciendo = false;
+
+        // Iconos SVG para el botón de música
+        const iconoPlay = '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>';
+        const iconoPausa = '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6" /></svg>';
+
+        btnAbrirSobre.addEventListener('click', () => {
+            // 1. Efecto de desvanecer y subir el sobre
+            pantallaSobre.classList.add('opacity-0', '-translate-y-full');
+            
+            // 2. Mostrar la invitación principal
+            setTimeout(() => {
+                pantallaSobre.classList.add('hidden'); // Ocultar el sobre del todo
+                bodyPrincipal.classList.remove('overflow-hidden'); // Permitir hacer scroll
+                
+                contenidoInvitacion.classList.remove('hidden');
+                
+                // Efecto de aparición suave
+                setTimeout(() => {
+                    contenidoInvitacion.classList.remove('opacity-0');
+                    contenidoInvitacion.classList.add('opacity-100');
+                    
+                    // 3. Reproducir música automáticamente al abrir (Si hay archivo)
+                    if(audioFondo.getAttribute('src') !== "") {
+                        audioFondo.play();
+                        reproduciendo = true;
+                        iconoMusica.innerHTML = iconoPausa;
+                    }
+                }, 100);
+            }, 800);
+        });
+
+        // --- 2. Lógica del Botón de Música Manual ---
+        const btnMusica = document.getElementById('btn-musica');
+        btnMusica.addEventListener('click', () => {
+            if(audioFondo.getAttribute('src') === "") {
+                alert("Sube tu archivo de música y coloca la ruta en el código.");
+                return;
+            }
+
+            if (reproduciendo) {
+                audioFondo.pause();
+                iconoMusica.innerHTML = iconoPlay;
+            } else {
+                audioFondo.play();
+                iconoMusica.innerHTML = iconoPausa;
+            }
+            reproduciendo = !reproduciendo;
+        });
+
+        // --- 3. Lógica del Contador Regresivo ---
+        const fechaEvento = new Date(2026, 8, 6, 13, 0).getTime();
+
+        const actualizarContador = setInterval(function() {
+            const ahora = new Date().getTime();
+            const distancia = fechaEvento - ahora;
+
+            const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+            const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+            document.getElementById("dias").innerHTML = dias < 10 ? '0' + dias : dias;
+            document.getElementById("horas").innerHTML = horas < 10 ? '0' + horas : horas;
+            document.getElementById("minutos").innerHTML = minutos < 10 ? '0' + minutos : minutos;
+            document.getElementById("segundos").innerHTML = segundos < 10 ? '0' + segundos : segundos;
+
+            if (distancia < 0) {
+                clearInterval(actualizarContador);
+                document.getElementById("dias").innerHTML = "00";
+                document.getElementById("horas").innerHTML = "00";
+                document.getElementById("minutos").innerHTML = "00";
+                document.getElementById("segundos").innerHTML = "00";
+            }
+        }, 1000);
+    </script>
+</body>
+</html> 
